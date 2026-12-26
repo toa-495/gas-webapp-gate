@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>接続テスト</title>
+  <style>
+    body { font: 16px system-ui, sans-serif; margin: 24px; color: #243333; }
+    input, button { font: inherit; padding: 10px; margin: 5px 0; }
+    button { background: #146B67; color: white; border: none; border-radius: 6px; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h2>GAS接続テスト</h2>
+  <input id="value" value="こんにちは 🐯" aria-label="送信する文字列">
+  <button id="send">文字列を送信</button>
+  <button id="now">サーバー時刻</button>
+  <pre id="result" aria-live="polite"></pre>
+  <script>
+    const result = document.getElementById('result');
+    const success = value => result.textContent = JSON.stringify(value, null, 2);
+    const failure = error => result.textContent = error.message;
+    const runner = () => google.script.run.withSuccessHandler(success).withFailureHandler(failure);
+    document.getElementById('send').onclick = () => runner().echo(document.getElementById('value').value);
+    document.getElementById('now').onclick = () => runner().now();
+  </script>
+</body>
+</html>

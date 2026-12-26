@@ -1,0 +1,9 @@
+<resources>
+    <style name="Theme.GasGate" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">#146B67</item>
+        <item name="colorPrimaryVariant">#0B4E4A</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#146B67</item>
+        <item name="android:statusBarColor">#0B4E4A</item>
+    </style>
+</resources>
